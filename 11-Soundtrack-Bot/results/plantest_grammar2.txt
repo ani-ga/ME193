@@ -1,0 +1,177 @@
+Listening on 'ani' and the status topic. Start the app in App Lab.
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": null, "song": null, "uptime_s": 0}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 2}
+
+[ani] plantest grammar: 20 commands, memory available 2420 MB
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 5}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 10}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 15}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 20}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 25}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 30}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 35}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 40}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 45}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 50}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 55}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 60}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 65}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 70}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 75}
+
+[ani] 1: 75.8s json=Y right=Y | {"steps":[{"skill":"show_text","text":"HI"},{"skill":"reply","text":"I am done"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 80}
+
+[ani] 2: 4.4s json=Y right=N | {"steps":[{"skill":"reply","text":"Hello"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 85}
+
+[ani] 3: 4.4s json=Y right=Y | {"steps":[{"skill":"turn","dir":"around"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 90}
+
+[ani] 4: 4.3s json=Y right=Y | {"steps":[{"skill":"turn","dir":"left"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 95}
+
+[ani] 5: 7.2s json=Y right=Y | {"steps":[{"skill":"turn","dir":"right"},{"skill":"reply","text":"I am done"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 100}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 105}
+
+[ani] 6: 7.8s json=Y right=Y | {"steps":[{"skill":"read_imu","field":"yaw"},{"skill":"reply","text":"yaw is {result}"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 110}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 115}
+
+[ani] 7: 11.5s json=Y right=N | {"steps":[{"skill":"read_imu","field":"pitch"},{"skill":"read_imu","field":"roll"},{"skill":"reply","text":"pitch is {result} roll is {resul
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 120}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 125}
+
+[ani] 8: 8.1s json=Y right=N | {"steps":[{"skill":"turn","dir":"around"},{"skill":"reply","text":"I can't spin, but here's your soundtrack"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 130}
+
+[ani] 9: 6.4s json=Y right=N | {"steps":[{"skill":"turn","dir":"left"},{"skill":"reply","text":"Hello"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 135}
+
+[ani] 10: 7.1s json=Y right=N | {"steps":[{"skill":"show_text","text":"STOP"},{"skill":"reply","text":"I am done"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 140}
+
+[ani] 11: 4.5s json=Y right=Y | {"steps":[{"skill":"song","word":"rain"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 145}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 150}
+
+[ani] 12: 7.3s json=Y right=N | {"steps":[{"skill":"wait","seconds":3},{"skill":"reply","text":"I can't go"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 155}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 160}
+
+[ani] 13: 10.7s json=Y right=N | {"steps":[{"skill":"stabilize","mode":"on"},{"skill":"turn","dir":"left"},{"skill":"turn","dir":"right"},{"skill":"turn","dir":"center"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 165}
+
+[ani] 14: 6.9s json=Y right=Y | {"steps":[{"skill":"stabilize","mode":"off"},{"skill":"turn","dir":"center"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 170}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 175}
+
+[ani] 15: 7.9s json=Y right=Y | {"steps":[{"skill":"turn","dir":"left"},{"skill":"turn","dir":"right"},{"skill":"turn","dir":"center"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 180}
+
+[ani] 16: 8.1s json=Y right=N | {"steps":[{"skill":"turn","dir":"left"},{"skill":"turn","dir":"right"},{"skill":"turn","dir":"center"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 185}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 190}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 195}
+
+[ani] 17: 10.5s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"},{"skill":"turn","dir":"right"},{"skill":"turn","dir":"right"},{"skill":"turn","dir":"right"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 200}
+
+[ani] 18: 5.3s json=Y right=Y | {"steps":[{"skill":"reply","text":"I am here"}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 205}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 210}
+
+[ani] 19: 11.5s json=Y right=N | {"steps":[{"skill":"song","word":"hello"},{"skill":"wait","seconds":2},{"skill":"song","word":"goodbye"},{"skill":"wait","seconds":2}]}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 215}
+
+[ME193/q/ani/status] {"alive": true, "state": "running", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 220}
+
+[ani] 20: 11.0s json=Y right=N | {"steps":[{"skill":"turn","dir":"left"},{"skill":"turn","dir":"right"},{"skill":"turn","dir":"center"},{"skill":"reply","text":"I can't run"
+
+[ani] plantest grammar DONE: valid JSON 20/20, right plan 9/20, average 11.0 s per plan, memory available 1850 MB
+
+[ani] I am done
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 223}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 225}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 230}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 235}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 240}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 245}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 250}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 255}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 260}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 265}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 270}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 275}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 280}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 285}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 290}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 295}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 300}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 305}
+
+[ME193/q/ani/status] {"alive": true, "state": "idle", "current_step": null, "last_command": "plantest grammar", "song": null, "uptime_s": 310}
+

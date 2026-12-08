@@ -7,7 +7,7 @@ Paste numbers in as each stage works. This becomes the writeup's results section
 | --- | --- |
 | 1 | |
 | ... | |
-| Average (10 tries) | |
+| Average (10 tries) | 766 (command `imu`: a hard-coded command that replies right after reading the IMU, with no scrolling) |
 
 ## Stage 1: shake detection
 Detected 10 / 10 shakes (threshold 1.2 g from 1 g, 600 ms lockout; counts matched the actual shakes).
@@ -31,11 +31,18 @@ Chart: `results/fusion_chart.png`
 - Commands that found a song: 16 / 20 (no match: "tell me your pitch and roll", "play something about rain", "drive forward 2 meters", the rm -rf injection)
 
 ## Stages 3–4: model comparison
-| Model (Q4) | RAM used | Load time | Tokens/s | Time per plan | Valid JSON, no grammar | Right plan, with grammar |
+| Model (Q4) | RAM used | Load time | Tokens/s | Time per plan | Valid JSON / right plan, no grammar | Right plan, with grammar |
 | --- | --- | --- | --- | --- | --- | --- |
-| Qwen 3.5 0.8B | | | | | /10 | /30 |
+| Qwen 3.5 0.8B | 1834 MB still available while loaded (before-load figure not recorded) | not measured | not measured | 10.2 s without grammar; with grammar 8.1 s (first prompt), 11.0 s (tuned prompt, longer; 7.6 s excluding a 75.8 s cold first call) | 15/20 valid JSON, 5/20 right plan (no grammar) | 20/20 valid JSON; right plan 5/20 with the first prompt, 9/20 after tuning (see below) |
 | Gemma 3 1B | | | | | /10 | /30 |
 | Llama 3.2 1B Instruct | | | | | /10 | /30 |
+
+Notes on the Qwen 3.5 0.8B runs (20 commands from `data/test_commands.json`; raw lines in `results/plantest_grammar2.txt`):
+- Without the grammar, 15/20 outputs were valid JSON; with it, 20/20 (before: the format failed 5 times, after: never).
+- First prompt (5 examples written into the system prompt): 5/20 right. Typical failure: falling back to four `turn` steps for commands it did not understand.
+- Tuned prompt (13 examples sent as chat turns, plus rules; none of the examples is a test command, but several share a pattern with one): 9/20 right, valid JSON still 20/20. Average plan time rose from 8.1 s to 11.0 s, mostly because the very first call took 75.8 s (cold model load); the other 19 averaged 7.6 s.
+- "Right plan" means the same skills in the same order with the same arguments, text compared ignoring case, and a `reply` counts as right whatever it says. That last rule is generous: command 18 counted as right with the reply "I am here" instead of an honest "I can't move".
+- Remaining errors: extra unwanted `reply` steps (commands 8, 9, 10), turns added to `stabilize` (13), dance moves for "shake it off" (16), repeated `turn right` for "drive forward" (17), a double song plan for the multi-step command (19). These are limits of a 0.8B model, not of the grammar.
 
 Chosen model: ___ because ___
 
