@@ -1,0 +1,5 @@
+data/song_list.txt
+data/songs/
+data/songs.local.json
+__pycache__/
+python/songs.local.json

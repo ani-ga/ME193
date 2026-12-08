@@ -1,0 +1,11 @@
+root  ::= "{\"steps\":[" step ("," step){0,3} "]}"
+step  ::= show | turn | stab | imu | song | wait | reply
+show  ::= "{\"skill\":\"show_text\",\"text\":" str "}"
+turn  ::= "{\"skill\":\"turn\",\"dir\":\"" ("left" | "right" | "around" | "center") "\"}"
+stab  ::= "{\"skill\":\"stabilize\",\"mode\":\"" ("on" | "off") "\"}"
+imu   ::= "{\"skill\":\"read_imu\",\"field\":\"" ("pitch" | "roll" | "yaw" | "all") "\"}"
+song  ::= "{\"skill\":\"song\",\"word\":" word "}"
+wait  ::= "{\"skill\":\"wait\",\"seconds\":" [1-9] "}"
+reply ::= "{\"skill\":\"reply\",\"text\":" str "}"
+str   ::= "\"" [a-zA-Z0-9 .,!?'{}:-]{1,40} "\""
+word  ::= "\"" [a-zA-Z]{1,15} "\""

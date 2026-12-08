@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundtrack Bot</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --muted:#6b6b66; --card:#ffffff; --line:#e3e1da; --accent:#c2410c; --hit:#fde68a; --now:#fed7aa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141413; --fg:#f2f0ea; --muted:#9a978e; --card:#1e1e1c; --line:#33322e; --accent:#fb923c; --hit:#5b4a12; --now:#4a2a12; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  button { font:inherit; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:8px; padding:8px 16px; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--accent); }
+  input[type=text] { font:inherit; width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+  .row { display:flex; gap:8px; }
+  #status { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#9ca3af; }
+  .dot.on { background:#16a34a; } .dot.off { background:#dc2626; }
+  #title { font-size:1.2rem; font-weight:600; }
+  #said { color:var(--muted); }
+  #player { width:100%; aspect-ratio:16/9; max-height:340px; background:#000; border-radius:8px; }
+  #lyrics { max-height:340px; overflow-y:auto; }
+  .line { padding:3px 8px; border-radius:6px; }
+  .line.now { background:var(--now); font-weight:600; }
+  .word { cursor:pointer; border-radius:3px; }
+  .word:hover { text-decoration:underline; color:var(--accent); }
+  .word.match { background:var(--hit); }
+  #trail span.hop { color:var(--accent); }
+  small { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Soundtrack Bot</h1>
+  <p class="sub">Every command gets a song. Click any lyric word to hop to another song with that word.</p>
+
+  <div class="card" id="status">
+    <span class="dot" id="dot"></span>
+    <strong id="state">connecting...</strong>
+    <span id="step"></span>
+    <button id="start">Start (click once to allow sound)</button>
+  </div>
+
+  <div class="card">
+    <div id="title">Nothing yet</div>
+    <div id="said"></div>
+    <small id="timing"></small>
+  </div>
+
+  <div class="card"><div id="player" hidden></div><iframe id="fallback" allow="autoplay; encrypted-media" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000"></iframe><small id="playerinfo">Plain YouTube embed. Lyric highlighting is timed from when the song starts, so nudge it if it drifts.</small>
+  <div class="row" style="margin-top:8px"><button type="button" class="ghost" id="earlier">Lyrics earlier</button><button type="button" class="ghost" id="later">Lyrics later</button><small id="nudgeinfo" style="align-self:center">sync: 0.0 s</small></div></div>
+
+  <div class="card"><div id="lyrics"><small>Lyrics appear here.</small></div></div>
+
+  <div class="card">
+    <strong>Hop trail</strong>
+    <div id="trail"><small>Where you've been will show up here.</small></div>
+  </div>
+
+  <div class="card">
+    <form id="cmdform" class="row">
+      <input type="text" id="cmd" maxlength="200" placeholder='Type a command, e.g. "spin and say hello"' autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+    <small>Goes to the board on the cmd topic, the same as the professor's page.</small>
+  </div>
+</main>
+
+<script src="https://unpkg.com/mqtt@5.3.4/dist/mqtt.min.js"></script>
+<script>
+// ---- settings ----
+const NAME = "ani";                          // your lowercase first name (sets the topics)
+const BROKER_URL = "ws://test.mosquitto.org:8080";
+
+const TOPIC_CMD = `ME193/q/${NAME}/cmd`;
+const TOPIC_STATUS = `ME193/q/${NAME}/status`;
+const TOPIC_SONG = `ME193/q/${NAME}/song`;
+const MAX_LINES = 200;                       // ignore songs with more lyric lines than this
+const OFFLINE_AFTER_MS = 15000;
+
+const $ = (id) => document.getElementById(id);
+let player = null, playerReady = false, started = false;
+let pendingSong = null, song = null, songStartedAt = 0;
+let useFallback = true;                       // plain embedded video (the YouTube API player did not start on this setup)
+let nudge = 0;                                // seconds, set by the "Lyrics earlier/later" buttons
+let lastHeartbeat = 0, sentAt = 0, sentKind = "";
+const trail = [];
+
+// ---- MQTT ----
+const client = mqtt.connect(BROKER_URL);
+client.on("connect", () => { client.subscribe([TOPIC_STATUS, TOPIC_SONG]); });
+client.on("message", (topic, payload) => {
+  let data;
+  try { data = JSON.parse(payload.toString()); } catch (e) { return; }   // anyone can publish here
+  if (topic === TOPIC_STATUS) showStatus(data);
+  else if (topic === TOPIC_SONG) handleSong(data);
+});
+
+function send(text, kind) {
+  sentAt = performance.now();
+  sentKind = kind;
+  client.publish(TOPIC_CMD, text);
+}
+
+// ---- status panel ----
+function showStatus(s) {
+  if (!s || typeof s !== "object") return;
+  lastHeartbeat = Date.now();
+  $("state").textContent = String(s.state ?? "?");
+  $("step").textContent = s.current_step ? `doing ${String(s.current_step).slice(0, 40)}` : "";
+  $("dot").className = "dot on";
+}
+setInterval(() => {
+  if (lastHeartbeat && Date.now() - lastHeartbeat > OFFLINE_AFTER_MS) {
+    $("state").textContent = "offline";
+    $("step").textContent = "";
+    $("dot").className = "dot off";
+  }
+}, 1000);
+
+// ---- validate and show a song ----
+function validSong(m) {
+  if (!m || typeof m !== "object") return false;
+  if (typeof m.title !== "string" || typeof m.artist !== "string" || typeof m.said !== "string") return false;
+  if (!/^[A-Za-z0-9_-]{11}$/.test(m.youtube)) return false;
+  if (!Array.isArray(m.lyrics) || m.lyrics.length === 0 || m.lyrics.length > MAX_LINES) return false;
+  if (!m.lyrics.every((l) => Array.isArray(l) && (l[0] === null || typeof l[0] === "number") && typeof l[1] === "string" && l[1].length < 300)) return false;
+  return typeof m.start === "number" && typeof m.offset === "number" && typeof m.bpm === "number" && Array.isArray(m.matched);
+}
+
+function handleSong(m) {
+  if (!validSong(m)) return;
+  song = m;
+  songStartedAt = Date.now();
+  if (sentAt) {
+    $("timing").textContent = `${sentKind} to new lyrics: ${((performance.now() - sentAt) / 1000).toFixed(2)} s` +
+      (typeof m.search_ms === "number" ? ` (board search ${m.search_ms} ms)` : "");
+    sentAt = 0;
+  }
+  $("title").textContent = `${m.title} - ${m.artist}`;
+  $("said").textContent = m.said.startsWith("word:") ? `You clicked: "${m.said.slice(5).trim()}"` : `You said: "${m.said}"`;
+  addTrail(m.said.startsWith("word:") ? m.said.slice(5).trim() : m.said);
+  renderLyrics(m);
+  if (started && (playerReady || useFallback)) playSong(m); else pendingSong = m;
+}
+
+function playSong(m) {
+  songStartedAt = Date.now();                    // the lyric clock starts when the video does
+  if (useFallback) {
+    $("fallback").src = `https://www.youtube.com/embed/${m.youtube}?start=${Math.floor(m.start)}&autoplay=1&playsinline=1`;
+  } else {
+    player.loadVideoById({ videoId: m.youtube, startSeconds: m.start });
+  }
+  pendingSong = null;
+}
+
+function renderLyrics(m) {
+  const box = $("lyrics");
+  box.textContent = "";
+  const hit = new Set(m.matched.map((w) => String(w).toLowerCase()));
+  m.lyrics.forEach((entry, i) => {
+    const div = document.createElement("div");
+    div.className = "line";
+    div.id = "line" + i;
+    entry[1].split(/(\s+)/).forEach((piece) => {
+      if (!piece.trim()) { div.append(piece); return; }
+      const span = document.createElement("span");
+      span.className = "word";
+      span.textContent = piece;
+      const clean = piece.toLowerCase().replace(/[^a-z]/g, "");
+      if (hit.has(clean)) span.classList.add("match");
+      span.addEventListener("click", () => { if (clean) send("word: " + clean, "click"); });
+      div.append(span);
+    });
+    box.append(div);
+  });
+}
+
+// ---- highlight the current line ----
+setInterval(() => {
+  if (!song) return;
+  let idx = -1;
+  const timed = song.lyrics.some((l) => l[0] !== null);
+  if (timed && playerReady && player.getCurrentTime) {
+    const t = player.getCurrentTime() + song.offset;           // player time + offset vs. each line's timestamp
+    song.lyrics.forEach((l, i) => { if (l[0] !== null && l[0] <= t) idx = i; });
+  } else if (timed && useFallback) {                              // no player clock: estimate from the start time
+    idx = -1;
+    const t = song.start + (Date.now() - songStartedAt) / 1000 + song.offset + nudge;
+    song.lyrics.forEach((l, i) => { if (l[0] !== null && l[0] <= t) idx = i; });
+  } else if (!timed) {                                            // no timestamps: scroll at the tempo
+    const secondsPerLine = (4 * 60) / song.bpm;
+    idx = Math.min(song.lyrics.length - 1, Math.floor((Date.now() - songStartedAt) / 1000 / secondsPerLine));
+  }
+  document.querySelectorAll(".line.now").forEach((el) => el.classList.remove("now"));
+  const el = idx >= 0 ? $("line" + idx) : null;
+  if (el) { el.classList.add("now"); el.scrollIntoView({ block: "nearest" }); }
+}, 200);
+
+// ---- hop trail ----
+function addTrail(label) {
+  trail.push(String(label).slice(0, 30));
+  const box = $("trail");
+  box.textContent = "";
+  trail.slice(-12).forEach((label, i) => {
+    if (i) { const arrow = document.createElement("span"); arrow.className = "hop"; arrow.textContent = " → "; box.append(arrow); }
+    box.append(document.createTextNode(label));
+  });
+}
+
+// ---- controls ----
+$("start").addEventListener("click", () => {
+  started = true;
+  $("start").hidden = true;
+  if (pendingSong) playSong(pendingSong);
+});
+function changeNudge(delta) {
+  nudge += delta;
+  $("nudgeinfo").textContent = `sync: ${nudge >= 0 ? "+" : ""}${nudge.toFixed(1)} s`;
+}
+$("earlier").addEventListener("click", () => changeNudge(-0.5));
+$("later").addEventListener("click", () => changeNudge(0.5));
+$("cmdform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = $("cmd").value.trim();
+  if (text) { send(text, "typed command"); $("cmd").value = ""; }
+});
+</script>
+</body>
+</html>
