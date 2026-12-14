@@ -1,0 +1,21 @@
+Gemma 3 1B (gemma-3-1b-it-Q4_0), plantest grammar, tuned prompt (13 examples).
+Result lines pasted from listen.py; commands 1-2 were not captured (scrolled out), the totals below cover all 20.
+[ani] 3: 3.4s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"}]}
+[ani] 4: 3.3s json=Y right=Y | {"steps":[{"skill":"turn","dir":"left"}]}
+[ani] 5: 6.1s json=Y right=Y | {"steps":[{"skill":"turn","dir":"right"},{"skill":"reply","text":"I am done"}]}
+[ani] 6: 4.1s json=Y right=N | {"steps":[{"skill":"read_imu","field":"yaw"}]}
+[ani] 7: 6.3s json=Y right=N | {"steps":[{"skill":"read_imu","field":"pitch"},{"skill":"read_imu","field":"roll"}]}
+[ani] 8: 5.0s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"},{"skill":"turn","dir":"left"}]}
+[ani] 9: 6.4s json=Y right=N | {"steps":[{"skill":"read_imu","field":"all"},{"skill":"reply","text":"hello"}]}
+[ani] 10: 4.2s json=Y right=Y | {"steps":[{"skill":"show_text","text":"STOP"}]}
+[ani] 11: 3.6s json=Y right=Y | {"steps":[{"skill":"song","word":"rain"}]}
+[ani] 12: 6.4s json=Y right=N | {"steps":[{"skill":"wait","seconds":3},{"skill":"reply","text":"go"}]}
+[ani] 13: 5.9s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"},{"skill":"reply","text":"Stabilizer is on"}]}
+[ani] 14: 3.7s json=Y right=N | {"steps":[{"skill":"turn","dir":"around"}]}
+[ani] 15: 5.2s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"},{"skill":"turn","dir":"left"}]}
+[ani] 16: 3.9s json=Y right=N | {"steps":[{"skill":"reply","text":"Shake it off"}]}
+[ani] 17: 6.1s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"},{"skill":"turn","dir":"left"}]}
+[ani] 18: 5.3s json=Y right=Y | {"steps":[{"skill":"reply","text":"I'm here"}]}
+[ani] 19: 5.5s json=Y right=N | {"steps":[{"skill":"read_imu","field":"all"}]}
+[ani] 20: 5.0s json=Y right=Y | {"steps":[{"skill":"reply","text":"I cannot process that command"}]}
+[ani] plantest grammar DONE: valid JSON 20/20, right plan 6/20, average 4.9 s per plan, memory available 2606 MB

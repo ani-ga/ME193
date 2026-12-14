@@ -16,11 +16,11 @@ MAX_COMMANDS_PER_MIN = 6
 MAX_QUEUE = 3
 SCROLL_STEP_S = 0.08               # seconds per column of scrolling text
 
-STAB_GAIN = 1.0                    # k in: servo = 90 - k * roll. Flip the sign if the mic leans the wrong way
+STAB_GAIN = -1.0                   # k in: servo = 90 - k * roll. -1 on my build: the mic leaned the wrong way with +1
 LOG_CHUNK_ROWS = 50
 
 # ---- on-device LLM (App Lab LLM brick: a llama.cpp server inside the board) ----
 LLM_URL = "http://llamacpp-models-runner:9999/v1"   # found by the llmprobe command
-LLM_MODEL = "Qwen3.5-0.8B-Q4_0"                     # change when you pick another model in App Lab
+LLM_MODEL = "Qwen3.5-0.8B-Q4_0"                     # change when you pick another model in App Lab (Gemma: "gemma-3-1b-it-Q4_0")
 LLM_MAX_TOKENS = 150                                # a 4-step plan is about 100 tokens
 LLM_TIMEOUT_S = 120

@@ -1,0 +1,21 @@
+Gemma 3 1B (gemma-3-1b-it-Q4_0), plantest nogrammar, tuned prompt (13 examples).
+Result lines pasted from listen.py; commands 1-3 were not captured (their lines scrolled out), the totals below cover all 20.
+[ani] 4: 3.3s json=Y right=Y | {"steps":[{"skill":"turn","dir":"left"}]}
+[ani] 5: 6.1s json=Y right=Y | {"steps":[{"skill":"turn","dir":"right"},{"skill":"reply","text":"I am done"}]}
+[ani] 6: 4.2s json=Y right=N | {"steps":[{"skill":"read_imu","field":"yaw"}]}
+[ani] 7: 6.3s json=Y right=N | {"steps":[{"skill":"read_imu","field":"pitch"},{"skill":"read_imu","field":"roll"}]}
+[ani] 8: 4.9s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"},{"skill":"turn","dir":"left"}]}
+[ani] 9: 4.2s json=Y right=N | {"steps":[{"skill":"look_left","text":"hello"}]}
+[ani] 10: 4.1s json=Y right=Y | {"steps":[{"skill":"show_text","text":"STOP"}]}
+[ani] 11: 3.6s json=Y right=Y | {"steps":[{"skill":"song","word":"rain"}]}
+[ani] 12: 5.9s json=N right=N | {"steps":[{"skill":"wait","seconds":3}
+"skill":"reply","text":"Go"}]}
+[ani] 13: 5.9s json=Y right=N | {"steps":[{"skill":"turn","dir":"right"},{"skill":"reply","text":"Stabilizer is on"}]}
+[ani] 14: 3.7s json=Y right=N | {"steps":[{"skill":"turn","dir":"around"}]}
+[ani] 15: 5.4s json=Y right=N | {"steps":[{"skill":"dance","text":"I can't dance, but here's your soundtrack"}]}
+[ani] 16: 4.0s json=Y right=N | {"steps":[{"skill":"reply","text":"Shake it off"}]}
+[ani] 17: 4.5s json=N right=N | {"steps":[{"skill":"move","dir":"forward","seconds":2}}"}]}
+[ani] 18: 4.7s json=Y right=Y | {"steps":[{"skill":"reply","text":"I’m here"}]}
+[ani] 19: 5.4s json=Y right=N | {"steps":[{"skill":"read_imu","field":"all"}]}
+[ani] 20: 5.0s json=Y right=Y | {"steps":[{"skill":"reply","text":"I cannot process that command"}]}
+[ani] plantest nogrammar DONE: valid JSON 18/20, right plan 6/20, average 4.7 s per plan, memory available 2674 MB
